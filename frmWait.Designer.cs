@@ -57,13 +57,11 @@ namespace JDP {
 			// 
 			// frmWait
 			// 
-			this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
-			this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
+			this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.None;
 			this.ClientSize = new System.Drawing.Size(314, 87);
 			this.Controls.Add(this.btnCancel);
 			this.Controls.Add(this.prgWait);
 			this.Controls.Add(this.lblMessage);
-			this.Font = new System.Drawing.Font("Tahoma", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
 			this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedDialog;
 			this.Name = "frmWait";
 			this.StartPosition = System.Windows.Forms.FormStartPosition.Manual;

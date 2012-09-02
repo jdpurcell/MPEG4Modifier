@@ -1,15 +1,10 @@
-using System;
-using System.Collections.Generic;
-using System.ComponentModel;
-using System.Data;
-using System.Drawing;
-using System.Text;
 using System.Windows.Forms;
 
 namespace JDP {
 	partial class frmUserData : Form {
 		public frmUserData(string action) {
 			InitializeComponent();
+			Program.SetFontAndScaling(this);
 			ControlBox = false;
 			Text = action + " User Data";
 		}

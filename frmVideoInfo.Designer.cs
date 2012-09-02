@@ -25,6 +25,7 @@ namespace JDP {
 		private void InitializeComponent() {
 			this.btnWriteFrameList = new System.Windows.Forms.Button();
 			this.txtInfo = new System.Windows.Forms.TextBox();
+			this.btnSaveQuantMatrix = new System.Windows.Forms.Button();
 			this.SuspendLayout();
 			// 
 			// btnWriteFrameList
@@ -40,9 +41,9 @@ namespace JDP {
 			// 
 			// txtInfo
 			// 
-			this.txtInfo.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom)
-						| System.Windows.Forms.AnchorStyles.Left)
-						| System.Windows.Forms.AnchorStyles.Right)));
+			this.txtInfo.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
+            | System.Windows.Forms.AnchorStyles.Left) 
+            | System.Windows.Forms.AnchorStyles.Right)));
 			this.txtInfo.Font = new System.Drawing.Font("Courier New", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
 			this.txtInfo.Location = new System.Drawing.Point(8, 8);
 			this.txtInfo.Multiline = true;
@@ -52,14 +53,24 @@ namespace JDP {
 			this.txtInfo.Size = new System.Drawing.Size(436, 378);
 			this.txtInfo.TabIndex = 0;
 			// 
+			// btnSaveQuantMatrix
+			// 
+			this.btnSaveQuantMatrix.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left)));
+			this.btnSaveQuantMatrix.FlatStyle = System.Windows.Forms.FlatStyle.System;
+			this.btnSaveQuantMatrix.Location = new System.Drawing.Point(136, 394);
+			this.btnSaveQuantMatrix.Name = "btnSaveQuantMatrix";
+			this.btnSaveQuantMatrix.Size = new System.Drawing.Size(136, 23);
+			this.btnSaveQuantMatrix.TabIndex = 2;
+			this.btnSaveQuantMatrix.Text = "Save Quant Matrix...";
+			this.btnSaveQuantMatrix.Click += new System.EventHandler(this.btnSaveQuantMatrix_Click);
+			// 
 			// frmVideoInfo
 			// 
-			this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
-			this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
+			this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.None;
 			this.ClientSize = new System.Drawing.Size(452, 425);
+			this.Controls.Add(this.btnSaveQuantMatrix);
 			this.Controls.Add(this.btnWriteFrameList);
 			this.Controls.Add(this.txtInfo);
-			this.Font = new System.Drawing.Font("Tahoma", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
 			this.Name = "frmVideoInfo";
 			this.SizeGripStyle = System.Windows.Forms.SizeGripStyle.Hide;
 			this.StartPosition = System.Windows.Forms.FormStartPosition.Manual;
@@ -74,5 +85,6 @@ namespace JDP {
 
 		private System.Windows.Forms.Button btnWriteFrameList;
 		private System.Windows.Forms.TextBox txtInfo;
+        private System.Windows.Forms.Button btnSaveQuantMatrix;
 	}
 }

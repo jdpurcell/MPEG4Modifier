@@ -52,19 +52,17 @@ namespace JDP {
 			// 
 			this.txtUserData.Location = new System.Drawing.Point(8, 8);
 			this.txtUserData.Name = "txtUserData";
-			this.txtUserData.Size = new System.Drawing.Size(200, 21);
+			this.txtUserData.Size = new System.Drawing.Size(200, 20);
 			this.txtUserData.TabIndex = 0;
 			this.txtUserData.KeyDown += new System.Windows.Forms.KeyEventHandler(this.txtUserData_KeyDown);
 			// 
 			// frmUserData
 			// 
-			this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
-			this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
+			this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.None;
 			this.ClientSize = new System.Drawing.Size(332, 39);
 			this.Controls.Add(this.btnCancel);
 			this.Controls.Add(this.btnOK);
 			this.Controls.Add(this.txtUserData);
-			this.Font = new System.Drawing.Font("Tahoma", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
 			this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedDialog;
 			this.Name = "frmUserData";
 			this.StartPosition = System.Windows.Forms.FormStartPosition.Manual;

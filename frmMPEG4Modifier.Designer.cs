@@ -298,14 +298,14 @@ namespace JDP {
 			// 
 			this.txtDAR_Height.Location = new System.Drawing.Point(212, 184);
 			this.txtDAR_Height.Name = "txtDAR_Height";
-			this.txtDAR_Height.Size = new System.Drawing.Size(40, 21);
+			this.txtDAR_Height.Size = new System.Drawing.Size(40, 20);
 			this.txtDAR_Height.TabIndex = 18;
 			// 
 			// txtDAR_Width
 			// 
 			this.txtDAR_Width.Location = new System.Drawing.Point(160, 184);
 			this.txtDAR_Width.Name = "txtDAR_Width";
-			this.txtDAR_Width.Size = new System.Drawing.Size(40, 21);
+			this.txtDAR_Width.Size = new System.Drawing.Size(40, 20);
 			this.txtDAR_Width.TabIndex = 16;
 			// 
 			// rbDAR_235_1
@@ -363,14 +363,14 @@ namespace JDP {
 			// 
 			this.txtPAR_Height.Location = new System.Drawing.Point(72, 184);
 			this.txtPAR_Height.Name = "txtPAR_Height";
-			this.txtPAR_Height.Size = new System.Drawing.Size(40, 21);
+			this.txtPAR_Height.Size = new System.Drawing.Size(40, 20);
 			this.txtPAR_Height.TabIndex = 9;
 			// 
 			// txtPAR_Width
 			// 
 			this.txtPAR_Width.Location = new System.Drawing.Point(20, 184);
 			this.txtPAR_Width.Name = "txtPAR_Width";
-			this.txtPAR_Width.Size = new System.Drawing.Size(40, 21);
+			this.txtPAR_Width.Size = new System.Drawing.Size(40, 20);
 			this.txtPAR_Width.TabIndex = 7;
 			// 
 			// lblPAR_Colon
@@ -503,15 +503,14 @@ namespace JDP {
 			this.txtSourcePath.Location = new System.Drawing.Point(76, 8);
 			this.txtSourcePath.Name = "txtSourcePath";
 			this.txtSourcePath.ReadOnly = true;
-			this.txtSourcePath.Size = new System.Drawing.Size(388, 21);
+			this.txtSourcePath.Size = new System.Drawing.Size(388, 20);
 			this.txtSourcePath.TabIndex = 1;
 			this.txtSourcePath.DragDrop += new System.Windows.Forms.DragEventHandler(this.txtSourcePath_DragDrop);
 			this.txtSourcePath.DragEnter += new System.Windows.Forms.DragEventHandler(this.txtSourcePath_DragEnter);
 			// 
 			// frmMPEG4Modifier
 			// 
-			this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
-			this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
+			this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.None;
 			this.ClientSize = new System.Drawing.Size(560, 264);
 			this.Controls.Add(this.grpUserData);
 			this.Controls.Add(this.grpPackedBitstream);
@@ -523,15 +522,14 @@ namespace JDP {
 			this.Controls.Add(this.grpInterlacing);
 			this.Controls.Add(this.btnVideoInfo);
 			this.Controls.Add(this.txtSourcePath);
-			this.Font = new System.Drawing.Font("Tahoma", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
 			this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedSingle;
 			this.MaximizeBox = false;
 			this.Name = "frmMPEG4Modifier";
 			this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
 			this.Text = "MPEG4 Modifier";
+			this.Load += new System.EventHandler(this.frmMPEG4Modifier_Load);
 			this.Shown += new System.EventHandler(this.frmMPEG4Modifier_Shown);
 			this.DoubleClick += new System.EventHandler(this.frmMPEG4Modifier_DoubleClick);
-			this.Load += new System.EventHandler(this.frmMPEG4Modifier_Load);
 			this.grpUserData.ResumeLayout(false);
 			this.grpPackedBitstream.ResumeLayout(false);
 			this.grpAspectRatio.ResumeLayout(false);

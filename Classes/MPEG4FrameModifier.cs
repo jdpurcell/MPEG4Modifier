@@ -1,29 +1,31 @@
 // ****************************************************************************
-// 
+//
 // MPEG4 Modifier
-// Copyright (C) 2004-2007  Moitah (moitah@yahoo.com)
-// 
+// Copyright (C) 2004-2012  J.D. Purcell (moitah@yahoo.com)
+//
 // This program is free software; you can redistribute it and/or modify
 // it under the terms of the GNU General Public License as published by
 // the Free Software Foundation; either version 2 of the License, or
 // (at your option) any later version.
-// 
+//
 // This program is distributed in the hope that it will be useful,
 // but WITHOUT ANY WARRANTY; without even the implied warranty of
 // MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
 // GNU General Public License for more details.
-// 
+//
 // You should have received a copy of the GNU General Public License
 // along with this program; if not, write to the Free Software
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA  02111-1307  USA
-// 
+//
 // ****************************************************************************
 
 using System;
 using System.Collections.Generic;
-using System.Text;
+using System.Globalization;
 using System.IO;
+using System.Reflection;
 using System.Runtime.InteropServices;
+using System.Text;
 
 namespace JDP {
 	class MPEG4FrameModifier : IFrameModifier {
@@ -158,6 +160,29 @@ namespace JDP {
 		public bool ContainsBVOPs {
 			get {
 				return _containsBVOPs;
+			}
+		}
+
+		public bool HasCustomIntraAndInterQuantMatrices {
+			get {
+				VOLInfo vol = _volList[0];
+				return vol.mpeg_quant && vol.load_intra_quant_mat && vol.load_inter_quant_mat;
+			}
+		}
+
+		public byte[] CustomIntraAndInterQuantMatrices {
+			get {
+				if (!HasCustomIntraAndInterQuantMatrices) {
+					return null;
+				}
+
+				VOLInfo vol = _volList[0];
+				byte[] cqm = new byte[128];
+
+				Buffer.BlockCopy(vol.intra_quant_mat, 0, cqm,  0, 64);
+				Buffer.BlockCopy(vol.inter_quant_mat, 0, cqm, 64, 64);
+
+				return cqm;
 			}
 		}
 
@@ -773,14 +798,14 @@ namespace JDP {
 			return bits.GetBytes();
 		}
 
-		private uint[] CopyQuantMatrix(BitStream bits) {
-			uint[] qm = new uint[64];
-			uint last = 0;
-			uint coef;
+		private byte[] CopyQuantMatrix(BitStream bits) {
+			byte[] qm = new byte[64];
+			byte last = 0;
+			byte coef;
 			int i;
 
 			for (i = 0; i < 64; i++) {
-				coef = bits.Copy(8);
+				coef = (byte)bits.Copy(8);
 				if (coef == 0) break;
 
 				last = coef;
@@ -811,100 +836,96 @@ namespace JDP {
 		public string GenerateStats() {
 			VOLInfo vol = _volList[0];
 			VOPInfo vop = _vopList[0];
-			StringBuilder sb = new StringBuilder();
-			string newline = Environment.NewLine;
+			StringWriter sw = new StringWriter();
 
 			// Packed bitstream
-			sb.AppendFormat("Packed bitstream:  {0}", _isPacked ? "Yes" : "No");
-			sb.Append(newline);
+			sw.WriteLine("Packed bitstream:  {0}", _isPacked ? "Yes" : "No");
 
 			// QPel
-			sb.AppendFormat("QPel:              {0}", vol.quarterpel ? "Yes" : "No");
-			sb.Append(newline);
+			sw.WriteLine("QPel:              {0}", vol.quarterpel ? "Yes" : "No");
 
 			// GMC
-			sb.Append("GMC:               ");
+			sw.Write("GMC:               ");
 			if (vol.sprite_enable == (uint)Sprite.GMC) {
-				sb.AppendFormat("Yes ({0} warp point{1})", vol.sprite_warping_points,
+				sw.Write("Yes ({0} warp point{1})", vol.sprite_warping_points,
 					vol.sprite_warping_points == 1 ? String.Empty : "s");
 			}
 			else {
-				sb.Append("No");
+				sw.Write("No");
 			}
-			sb.Append(newline);
+			sw.WriteLine();
 
 			// Interlaced
-			sb.AppendFormat("Interlaced:        {0}", vol.interlaced ? "Yes" : "No");
+			sw.Write("Interlaced:        {0}", vol.interlaced ? "Yes" : "No");
 			if (vol.interlaced) {
-				sb.AppendFormat(" ({0} field first)", vop.top_field_first ? "top" : "bottom");
+				sw.Write(" ({0} field first)", vop.top_field_first ? "top" : "bottom");
 			}
-			sb.Append(newline);
+			sw.WriteLine();
 
 			// Aspect ratio
-			sb.AppendFormat("Aspect ratio:      {0}", _ar_desc[vol.aspect_ratio]);
+			sw.Write("Aspect ratio:      {0}", _ar_desc[vol.aspect_ratio]);
 			if (vol.aspect_ratio == (uint)PARType.Custom) {
-				sb.AppendFormat(" ({0}:{1} = {2:0.00000})", vol.par_width, vol.par_height,
+				sw.Write(" ({0}:{1} = {2:0.00000})", vol.par_width, vol.par_height,
 					(double)vol.par_width / (double)vol.par_height);
 			}
-			sb.Append(newline);
+			sw.WriteLine();
 
 			// Quant type
-			sb.Append("Quant type:        ");
+			sw.Write("Quant type:        ");
 			if (vol.mpeg_quant) {
-				sb.Append( (vol.load_intra_quant_mat || vol.load_inter_quant_mat) ?
+				sw.Write( (vol.load_intra_quant_mat || vol.load_inter_quant_mat) ?
 					"MPEG Custom" : "MPEG");
 			}
 			else {
-				sb.Append("H.263");
+				sw.Write("H.263");
 			}
-			sb.Append(newline);
+			sw.WriteLine();
 
 			// FourCC
-			sb.AppendFormat("FourCC:            {0}", _fourCC);
-			sb.Append(newline);
+			sw.WriteLine("FourCC:            {0}", _fourCC);
 
 			// User data
 			if (_userDataList.Count != 0) {
-				sb.AppendFormat("User data:         {0}", _userDataList[0]);
-				sb.Append(newline);
+				sw.WriteLine("User data:         {0}", _userDataList[0]);
 			}
 			for (int i = 1; i < _userDataList.Count; i++) {
-				sb.AppendFormat("                   {0}", _userDataList[i]);
-				sb.Append(newline);
+				sw.WriteLine("                   {0}", _userDataList[i]);
 			}
 
 			// Custom intra matrix
 			if (vol.load_intra_quant_mat) {
-				sb.AppendFormat("{0}Custom intra matrix:{0}", newline);
-				DumpCustomMatrix(sb, vol.intra_quant_mat, 4);
+				sw.WriteLine();
+				sw.WriteLine("Custom intra matrix:");
+				DumpCustomMatrix(sw, vol.intra_quant_mat, 4);
 			}
 
 			// Custom inter matrix
 			if (vol.load_inter_quant_mat) {
-				sb.AppendFormat("{0}Custom inter matrix:{0}", newline);
-				DumpCustomMatrix(sb, vol.inter_quant_mat, 4);
+				sw.WriteLine();
+				sw.WriteLine("Custom inter matrix:");
+				DumpCustomMatrix(sw, vol.inter_quant_mat, 4);
 			}
 
 			// VOP stats
-			sb.Append(newline);
-			DumpVOPStats(sb);
+			sw.WriteLine();
+			DumpVOPStats(sw);
 
-			return sb.ToString();
+			return sw.ToString();
 		}
 
-		private void DumpCustomMatrix(StringBuilder sb, uint[] qm, int numSpaces) {
+		private void DumpCustomMatrix(StringWriter sw, byte[] qm, int numSpaces) {
 			string spaces = new string(' ', numSpaces);
 
-			for (int o = 0; o < 64; o += 8) {
-				sb.Append(spaces);
+			for (int y = 0; y < 8; y++) {
+				sw.Write(spaces);
 				for (int x = 0; x < 8; x++) {
-					sb.AppendFormat("{0,3}{1}", qm[o + x], (x < 7) ? " " : String.Empty);
+					sw.Write("{0,3}{1}", qm[(y * 8) + x], (x < 7) ? " " : String.Empty);
 				}
-				sb.Append(Environment.NewLine);
+				sw.WriteLine();
 			}
 		}
 
-		private void DumpVOPStats(StringBuilder sb) {
+		private void DumpVOPStats(StringWriter sw) {
 			int i;
 			VOPInfo vop;
 			int totalVOPs;
@@ -925,30 +946,31 @@ namespace JDP {
 			// Stats don't include dummy N-VOPs
 			totalVOPs = _vopList.Count - vopTypeCount[5];
 			for (i = 0; i < 5; i++) {
-				sb.AppendFormat("{0}s: {1} ({2:0.00}%){3}", _vop_type_desc[i], vopTypeCount[i],
-					((double)vopTypeCount[i] / (double)totalVOPs) * 100, Environment.NewLine);
+				sw.WriteLine("{0}s: {1} ({2:0.00}%)", _vop_type_desc[i], vopTypeCount[i],
+					((double)vopTypeCount[i] / (double)totalVOPs) * 100);
 			}
 
 			// B-VOP stats
 			if (vopTypeCount[(int)VOPType.B_VOP] != 0) {
-				sb.Append(Environment.NewLine);
-				DumpBVOPStats(sb);
+				sw.WriteLine();
+				DumpBVOPStats(sw);
 			}
 
 			// Warp point stats
 			svopCount = vopTypeCount[ (int)VOPType.S_VOP ];
 			if (svopCount != 0) {
-				sb.AppendFormat("{0}Warp points used:{0}", Environment.NewLine);
+				sw.WriteLine();
+				sw.WriteLine("Warp points used:");
 				for (i = 0; i <= 4; i++) {
 					if (wpCount[i] != 0) {
-						sb.AppendFormat("    {0}: {1:0.00}%{2}", i,
-							((double)wpCount[i] / (double)svopCount) * 100, Environment.NewLine);
+						sw.WriteLine("    {0}: {1:0.00}%", i,
+							((double)wpCount[i] / (double)svopCount) * 100);
 					}
 				}
 			}
 		}
 
-		private void DumpBVOPStats(StringBuilder sb) {
+		private void DumpBVOPStats(StringWriter sw) {
 			int i;
 			int n = 0;
 			int max = 0;
@@ -980,15 +1002,14 @@ namespace JDP {
 			}
 
 			if (max > 0) {
-				sb.AppendFormat("Max consecutive B-VOPs:   {0}{1}", max, Environment.NewLine);
+				sw.WriteLine("Max consecutive B-VOPs:   {0}", max);
 				if (max > 1) {
 					for (n = 1; n <= max; n++) {
 						if (!conBVOPs.TryGetValue(n, out count)) {
 							count = 0;
 						}
 
-						sb.AppendFormat("    {0} consec: {1:0.00}%{2}", n, ((double)count / (double)runs) * 100.0,
-							Environment.NewLine);
+						sw.WriteLine("    {0} consec: {1:0.00}%", n, ((double)count / (double)runs) * 100.0);
 					}
 				}
 			}
@@ -1473,8 +1494,8 @@ namespace JDP {
 		public bool mpeg_quant;
 		public bool load_intra_quant_mat;
 		public bool load_inter_quant_mat;
-		public uint[] intra_quant_mat;
-		public uint[] inter_quant_mat;
+		public byte[] intra_quant_mat;
+		public byte[] inter_quant_mat;
 		public bool quarterpel;
 		public bool newpred_enable;
 		public bool reduced_resolution_enable;

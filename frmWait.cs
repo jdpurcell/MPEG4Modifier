@@ -1,11 +1,6 @@
 using System;
-using System.Collections.Generic;
-using System.ComponentModel;
-using System.Data;
-using System.Drawing;
-using System.Text;
-using System.Windows.Forms;
 using System.Threading;
+using System.Windows.Forms;
 
 namespace JDP {
 	partial class frmWait : Form {
@@ -15,6 +10,7 @@ namespace JDP {
 
 		public frmWait(string title, string message, Thread workThread) {
 			InitializeComponent();
+			Program.SetFontAndScaling(this);
 
 			// There's a bug in .NET that messes up the size of a form if its ControlBox
 			// property is set to false in the designer and its location is changed
