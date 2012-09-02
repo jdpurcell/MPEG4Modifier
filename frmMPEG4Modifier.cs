@@ -98,7 +98,7 @@ namespace JDP {
 
 			if (_workEx != null) {
 				SetupForm(false);
-				MessageBox.Show(_workEx.Message, "Error", MessageBoxButtons.OK,
+				MessageBox.Show(this, _workEx.Message, "Error", MessageBoxButtons.OK,
 					MessageBoxIcon.Error);
 				return;
 			}
@@ -204,7 +204,7 @@ namespace JDP {
 				_mp4Mod.PARInfo = GetMPEG4PARFromForm();
 			}
 			catch {
-				MessageBox.Show("The aspect ratio you entered is invalid.", "Error",
+				MessageBox.Show(this, "The aspect ratio you entered is invalid.", "Error",
 					MessageBoxButtons.OK, MessageBoxIcon.Error);
 				return;
 			}
@@ -229,14 +229,14 @@ namespace JDP {
 			SetupForm(false);
 
 			if (_workEx != null) {
-				MessageBox.Show(_workEx.Message, "Error", MessageBoxButtons.OK,
+				MessageBox.Show(this, _workEx.Message, "Error", MessageBoxButtons.OK,
 					MessageBoxIcon.Error);
 				return;
 			}
 
 			if (!wasStopped) {
-				MessageBox.Show("Video has been saved successfully.", "Done", MessageBoxButtons.OK,
-					MessageBoxIcon.Information);
+				MessageBox.Show(this, "Video has been saved successfully.", "Done",
+					MessageBoxButtons.OK, MessageBoxIcon.Information);
 			}
 		}
 
@@ -444,15 +444,15 @@ namespace JDP {
 
 		private void frmMPEG4Modifier_DoubleClick(object sender, EventArgs e) {
 			if (_workEx != null) {
-				MessageBox.Show(_workEx.StackTrace, "Stack Trace of Last Error",
+				MessageBox.Show(this, _workEx.StackTrace, "Stack Trace of Last Error",
 					MessageBoxButtons.OK, MessageBoxIcon.None);
 			}
 		}
 
 		private void btnAbout_Click(object sender, EventArgs e) {
-			MessageBox.Show(String.Format("MPEG4 Modifier v1.4.5{0}Copyright 2004-2012 J.D. Purcell{0}" +
-				"http://www.moitah.net/", Environment.NewLine), "About", MessageBoxButtons.OK,
-				MessageBoxIcon.Information);
+			MessageBox.Show(this, String.Format("MPEG4 Modifier v1.4.5{0}" +
+				"Copyright 2004-2012 J.D. Purcell{0}http://www.moitah.net/", Environment.NewLine),
+				"About", MessageBoxButtons.OK, MessageBoxIcon.Information);
 		}
 	}
 }

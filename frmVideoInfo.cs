@@ -30,12 +30,12 @@ namespace JDP {
 						_mp4Mod.DumpFrameList(sw);
 					}
 
-					MessageBox.Show("Done writing frame list.", "Done", MessageBoxButtons.OK,
-						MessageBoxIcon.Information);
+					MessageBox.Show(this, "Done writing frame list.", "Done",
+						MessageBoxButtons.OK, MessageBoxIcon.Information);
 				}
 				catch {
-					MessageBox.Show("Unable to write frame list.", "Error", MessageBoxButtons.OK,
-						MessageBoxIcon.Error);
+					MessageBox.Show(this, "Unable to write frame list.", "Error",
+						MessageBoxButtons.OK, MessageBoxIcon.Error);
 				}
 			}
 		}
@@ -52,12 +52,12 @@ namespace JDP {
 						fs.Write(_mp4Mod.CustomIntraAndInterQuantMatrices, 0, 128);
 					}
 
-					MessageBox.Show("Done saving quantization matrix.", "Done", MessageBoxButtons.OK,
-						MessageBoxIcon.Information);
+					MessageBox.Show(this, "Done saving quantization matrix.", "Done",
+						MessageBoxButtons.OK, MessageBoxIcon.Information);
 				}
 				catch {
-					MessageBox.Show("Unable to save quantization matrix.", "Error", MessageBoxButtons.OK,
-						MessageBoxIcon.Error);
+					MessageBox.Show(this, "Unable to save quantization matrix.", "Error",
+						MessageBoxButtons.OK, MessageBoxIcon.Error);
 				}
 			}
 		}
