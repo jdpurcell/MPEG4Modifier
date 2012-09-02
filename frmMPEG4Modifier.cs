@@ -190,8 +190,7 @@ namespace JDP {
 		}
 
 		private void BeginLoadSourceThread(object path) {
-			BeginInvoke((MethodInvoker)delegate()
-			{
+			BeginInvoke((MethodInvoker)delegate() {
 				LoadSource((string)path);
 			});
 		}

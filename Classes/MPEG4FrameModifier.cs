@@ -561,7 +561,6 @@ namespace JDP {
 					(_lastVOL.shape == (uint)VOLShape.Rectangular) &&
 					( (vop.coding_type == (uint)VOPType.P_VOP) || (vop.coding_type == (uint)VOPType.I_VOP) ) )
 				{
-
 					bits.Copy(1);
 				}
 

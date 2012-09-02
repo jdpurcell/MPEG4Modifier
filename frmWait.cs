@@ -31,8 +31,7 @@ namespace JDP {
 				progress = 1.0;
 			}
 
-			BeginInvoke((MethodInvoker)delegate()
-			{
+			BeginInvoke((MethodInvoker)delegate() {
 				prgWait.Value = (int)(progress * (double)prgWait.Maximum);
 				Text = Convert.ToString((int)(progress * 100.0)) + _title;
 			});
@@ -41,8 +40,7 @@ namespace JDP {
 		}
 
 		public void FinishedWork() {
-			BeginInvoke((MethodInvoker)delegate()
-			{
+			BeginInvoke((MethodInvoker)delegate() {
 				Close();
 			});
 		}
