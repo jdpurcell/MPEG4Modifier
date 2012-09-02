@@ -65,7 +65,7 @@ namespace JDP {
 			this.Controls.Add(this.txtUserData);
 			this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedDialog;
 			this.Name = "frmUserData";
-			this.StartPosition = System.Windows.Forms.FormStartPosition.Manual;
+			this.StartPosition = System.Windows.Forms.FormStartPosition.CenterParent;
 			this.Text = "User Data";
 			this.ResumeLayout(false);
 			this.PerformLayout();

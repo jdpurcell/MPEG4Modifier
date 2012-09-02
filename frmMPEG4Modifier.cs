@@ -21,7 +21,6 @@
 
 using System;
 using System.Collections.Generic;
-using System.Drawing;
 using System.IO;
 using System.Text;
 using System.Threading;
@@ -92,9 +91,9 @@ namespace JDP {
 
 			// Load video
 			_waitForm = new frmWait("Loading", "Loading video, please wait...",
-				new Thread(new ThreadStart(LoadSourceThread)));
-			CenterSubForm(_waitForm);
-			_waitForm.ShowDialog();
+				new Thread(LoadSourceThread));
+			_waitForm.ShowDialog(this);
+			_waitForm.Dispose();
 			_waitForm = null;
 
 			if (_workEx != null) {
@@ -175,7 +174,7 @@ namespace JDP {
 				_aviMod.FrameModifier = _mp4Mod;
 				_mp4Mod.VideoModifier = _aviMod;
 
-				_aviMod.ProgressCallback = new ProgressCallback(_waitForm.SetProgress);
+				_aviMod.ProgressCallback = _waitForm.SetProgress;
 				_aviMod.Preview();
 			}
 			catch (Exception ex) {
@@ -185,7 +184,7 @@ namespace JDP {
 		}
 
 		private void BeginLoadSource(string path) {
-			Thread thread = new Thread(new ParameterizedThreadStart(BeginLoadSourceThread));
+			Thread thread = new Thread(BeginLoadSourceThread);
 			thread.Start((object)path);
 		}
 
@@ -221,9 +220,9 @@ namespace JDP {
 
 			// Save video
 			_waitForm = new frmWait("Saving", "Saving video, please wait...",
-				new Thread(new ThreadStart(SaveDestThread)));
-			CenterSubForm(_waitForm);
-			_waitForm.ShowDialog();
+				new Thread(SaveDestThread));
+			_waitForm.ShowDialog(this);
+			_waitForm.Dispose();
 			_waitForm = null;
 			wasStopped = _aviMod.WasStopped;
 
@@ -244,7 +243,7 @@ namespace JDP {
 		private void SaveDestThread() {
 			_workEx = null;
 			try {
-				_aviMod.ProgressCallback = new ProgressCallback(_waitForm.SetProgress);
+				_aviMod.ProgressCallback = _waitForm.SetProgress;
 				_aviMod.Write(_destPath);
 			}
 			catch (Exception ex) {
@@ -335,34 +334,6 @@ namespace JDP {
 			_showingAutoUD = showAutoUD;
 		}
 
-		private void CenterSubForm(Form form) {
-			int centerX, centerY, formX, formY;
-			Rectangle formRect, maxRect;
-
-			centerX = ((Left * 2) + Width ) / 2;
-			centerY = ((Top  * 2) + Height) / 2;
-			formX   = ((Left * 2) + Width  - form.Width ) / 2;
-			formY   = ((Top  * 2) + Height - form.Height) / 2;
-
-			formRect = new Rectangle(formX, formY, form.Width, form.Height);
-			maxRect = Screen.GetWorkingArea(new Point(centerX, centerY));
-
-			if (formRect.Right > maxRect.Right) {
-				formRect.X -= formRect.Right - maxRect.Right;
-			}
-			if (formRect.Bottom > maxRect.Bottom) {
-				formRect.Y -= formRect.Bottom - maxRect.Bottom;
-			}
-			if (formRect.X < maxRect.X) {
-				formRect.X = maxRect.X;
-			}
-			if (formRect.Y < maxRect.Y) {
-				formRect.Y = maxRect.Y;
-			}
-
-			form.Location = formRect.Location;
-		}
-
 		private void frmMPEG4Modifier_Load(object sender, EventArgs e) {
 			SetupForm(false);
 		}
@@ -377,17 +348,15 @@ namespace JDP {
 		}
 
 		private void btnBrowseSource_Click(object sender, EventArgs e) {
-			OpenFileDialog fileDlg = new OpenFileDialog();
-			DialogResult dlgRes;
+			using (OpenFileDialog fileDlg = new OpenFileDialog()) {
+				fileDlg.Title = "Source Video";
+				fileDlg.Filter = "AVI Files (*.avi;*.divx)|*.avi;*.divx";
+				if (_sourcePath != null) {
+					fileDlg.InitialDirectory = Path.GetDirectoryName(_sourcePath);
+				}
 
-			fileDlg.Title = "Source Video";
-			fileDlg.Filter = "AVI Files (*.avi;*.divx)|*.avi;*.divx";
-			if (_sourcePath != null) {
-				fileDlg.InitialDirectory = Path.GetDirectoryName(_sourcePath);
-			}
+				if (fileDlg.ShowDialog(this) != DialogResult.OK) return;
 
-			dlgRes = fileDlg.ShowDialog();
-			if (dlgRes == DialogResult.OK) {
 				LoadSource(fileDlg.FileName);
 			}
 		}
@@ -406,24 +375,22 @@ namespace JDP {
 		}
 
 		private void btnSave_Click(object sender, EventArgs e) {
-			SaveFileDialog fileDlg = new SaveFileDialog();
-			DialogResult dlgRes;
+			using (SaveFileDialog fileDlg = new SaveFileDialog()) {
+				fileDlg.Title = "Destination Video";
+				fileDlg.Filter = "AVI Files (*.avi;*.divx)|*.avi;*.divx";
+				fileDlg.InitialDirectory = Path.GetDirectoryName(_destPath ?? _sourcePath);
+				fileDlg.FileName = Path.GetFileName(_sourcePath);
 
-			fileDlg.Title = "Destination Video";
-			fileDlg.Filter = "AVI Files (*.avi;*.divx)|*.avi;*.divx";
-			fileDlg.InitialDirectory = Path.GetDirectoryName(_destPath ?? _sourcePath);
-			fileDlg.FileName = Path.GetFileName(_sourcePath);
+				if (fileDlg.ShowDialog(this) != DialogResult.OK) return;
 
-			dlgRes = fileDlg.ShowDialog();
-			if (dlgRes == DialogResult.OK) {
 				SaveDest(fileDlg.FileName);
 			}
 		}
 
 		private void btnVideoInfo_Click(object sender, EventArgs e) {
-			frmVideoInfo infoForm = new frmVideoInfo(_mp4Mod);
-			CenterSubForm(infoForm);
-			infoForm.ShowDialog();
+			using (frmVideoInfo infoForm = new frmVideoInfo(_mp4Mod)) {
+				infoForm.ShowDialog(this);
+			}
 		}
 
 		private void chkUnpack_CheckedChanged(object sender, EventArgs e) {
@@ -445,11 +412,12 @@ namespace JDP {
 			int index = lstUserData.SelectedIndex;
 
 			if (index != -1) {
-				MPEG4UserData ud = (MPEG4UserData)lstUserData.SelectedItem;
-				frmUserData udForm = new frmUserData("Edit");
-				CenterSubForm(udForm);
-				udForm.UserDataString = ud.ToString();
-				if (udForm.ShowDialog() == DialogResult.OK) {
+				using (frmUserData udForm = new frmUserData("Edit")) {
+					MPEG4UserData ud = (MPEG4UserData)lstUserData.SelectedItem;
+					udForm.UserDataString = ud.ToString();
+
+					if (udForm.ShowDialog(this) != DialogResult.OK) return;
+
 					ud.SetString(udForm.UserDataString);
 					lstUserData.Items[index] = ud;
 				}
@@ -457,9 +425,9 @@ namespace JDP {
 		}
 
 		private void btnUDAdd_Click(object sender, EventArgs e) {
-			frmUserData udForm = new frmUserData("Add");
-			CenterSubForm(udForm);
-			if (udForm.ShowDialog() == DialogResult.OK) {
+			using (frmUserData udForm = new frmUserData("Add")) {
+				if (udForm.ShowDialog(this) != DialogResult.OK) return;
+
 				MPEG4UserData ud = new MPEG4UserData();
 				ud.UserData = Encoding.ASCII.GetBytes(udForm.UserDataString);
 				lstUserData.Items.Add(ud);

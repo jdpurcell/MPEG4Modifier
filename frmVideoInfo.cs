@@ -19,12 +19,12 @@ namespace JDP {
 		}
 
 		private void btnWriteFrameList_Click(object sender, EventArgs e) {
-			SaveFileDialog fileDlg = new SaveFileDialog();
+			using (SaveFileDialog fileDlg = new SaveFileDialog()) {
+				fileDlg.Title = "Write Frame List";
+				fileDlg.Filter = "Text Files (*.txt)|*.txt";
 
-			fileDlg.Title = "Write Frame List";
-			fileDlg.Filter = "Text Files (*.txt)|*.txt";
+				if (fileDlg.ShowDialog(this) != DialogResult.OK) return;
 
-			if (fileDlg.ShowDialog() == DialogResult.OK) {
 				try {
 					using (StreamWriter sw = new StreamWriter(fileDlg.FileName)) {
 						_mp4Mod.DumpFrameList(sw);
@@ -41,12 +41,12 @@ namespace JDP {
 		}
 
 		private void btnSaveQuantMatrix_Click(object sender, EventArgs e) {
-			SaveFileDialog fileDlg = new SaveFileDialog();
+			using (SaveFileDialog fileDlg = new SaveFileDialog()) {
+				fileDlg.Title = "Save Quantization Matrix";
+				fileDlg.Filter = "Custom Quantization Matrix (*.cqm)|*.cqm";
 
-			fileDlg.Title = "Save Quantization Matrix";
-			fileDlg.Filter = "Custom Quantization Matrix (*.cqm)|*.cqm";
+				if (fileDlg.ShowDialog(this) != DialogResult.OK) return;
 
-			if (fileDlg.ShowDialog() == DialogResult.OK) {
 				try {
 					using (FileStream fs = new FileStream(fileDlg.FileName, FileMode.Create, FileAccess.Write)) {
 						fs.Write(_mp4Mod.CustomIntraAndInterQuantMatrices, 0, 128);

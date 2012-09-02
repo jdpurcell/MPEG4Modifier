@@ -64,7 +64,7 @@ namespace JDP {
 			this.Controls.Add(this.lblMessage);
 			this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedDialog;
 			this.Name = "frmWait";
-			this.StartPosition = System.Windows.Forms.FormStartPosition.Manual;
+			this.StartPosition = System.Windows.Forms.FormStartPosition.CenterParent;
 			this.Text = "Please wait...";
 			this.Load += new System.EventHandler(this.frmWait_Load);
 			this.ResumeLayout(false);

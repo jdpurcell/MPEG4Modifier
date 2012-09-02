@@ -73,7 +73,7 @@ namespace JDP {
 			this.Controls.Add(this.txtInfo);
 			this.Name = "frmVideoInfo";
 			this.SizeGripStyle = System.Windows.Forms.SizeGripStyle.Hide;
-			this.StartPosition = System.Windows.Forms.FormStartPosition.Manual;
+			this.StartPosition = System.Windows.Forms.FormStartPosition.CenterParent;
 			this.Text = "Video Information";
 			this.Load += new System.EventHandler(this.frmVideoInfo_Load);
 			this.ResumeLayout(false);
