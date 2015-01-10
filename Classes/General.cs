@@ -28,10 +28,11 @@ namespace JDP {
 	public static class VersionInfo {
 		public const string AssemblyVersion = "1.4.0.6";
 		public const string CopyrightYears = "2004-2015";
+		public const string Website = "http://www.moitah.net/";
 
 		public static string DisplayVersion {
 			get {
-				Version ver = Assembly.GetExecutingAssembly().GetName().Version;
+				Version ver = new Version(AssemblyVersion);
 				return ver.Major + "." + ver.Minor + "." + ver.Revision;
 			}
 		}

@@ -450,8 +450,11 @@ namespace JDP {
 		}
 
 		private void btnAbout_Click(object sender, EventArgs e) {
-			string text = String.Format("MPEG4 Modifier v{1}{0}Copyright {2} J.D. Purcell{0}http://www.moitah.net/",
-				Environment.NewLine, VersionInfo.DisplayVersion, VersionInfo.CopyrightYears);
+			string text = String.Format("MPEG4 Modifier v{1}{0}Copyright {2} J.D. Purcell{0}{3}",
+				Environment.NewLine,
+				VersionInfo.DisplayVersion,
+				VersionInfo.CopyrightYears,
+				VersionInfo.Website);
 			MessageBox.Show(this, text, "About", MessageBoxButtons.OK, MessageBoxIcon.Information);
 		}
 	}
